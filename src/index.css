@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AOI Map Application Design System */
+
+@layer base {
+  :root {
+    /* Primary - Deep Blue for map controls and accents */
+    --primary: 220 90% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Background - Dark theme for map applications */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    /* Card - Glassmorphism panels */
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 98%;
+
+    /* Popover */
+    --popover: 222 47% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Secondary - Muted blue-gray */
+    --secondary: 217 33% 22%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted */
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent - Vibrant cyan for active states */
+    --accent: 190 95% 50%;
+    --accent-foreground: 222 47% 11%;
+
+    /* Destructive - Warning red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Success - Green for confirmed actions */
+    --success: 142 76% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    /* Border and input */
+    --border: 217 33% 25%;
+    --input: 217 33% 20%;
+    --ring: 220 90% 55%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 220 90% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 190 95% 50%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 217 33% 20%;
+    --sidebar-ring: 220 90% 55%;
+
+    /* Map specific tokens */
+    --map-control-bg: 222 47% 12%;
+    --map-control-hover: 222 47% 18%;
+    --map-control-active: 220 90% 45%;
+    --map-overlay-bg: 222 47% 11% / 0.95;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220 90% 45%), hsl(190 95% 50%));
+    --gradient-dark: linear-gradient(180deg, hsl(222 47% 14%), hsl(222 47% 9%));
+    --gradient-glow: radial-gradient(circle at center, hsl(190 95% 50% / 0.2), transparent 70%);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(222 47% 5% / 0.5);
+    --shadow-md: 0 4px 16px hsl(222 47% 5% / 0.6);
+    --shadow-lg: 0 8px 32px hsl(222 47% 5% / 0.7);
+    --shadow-glow: 0 0 20px hsl(190 95% 50% / 0.3);
+  }
+
+  .light {
+    --primary: 220 90% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 25% 45%;
+
+    --accent: 190 95% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 220 90% 45%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 220 90% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 220 90% 45%;
+
+    --map-control-bg: 0 0% 100%;
+    --map-control-hover: 210 40% 96%;
+    --map-control-active: 220 90% 45%;
+    --map-overlay-bg: 0 0% 100% / 0.95;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/30;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer components {
+  /* Map control button styles */
+  .map-control-btn {
+    @apply flex items-center justify-center w-10 h-10 rounded-lg 
+           bg-card text-foreground border border-border
+           hover:bg-secondary transition-all duration-200
+           shadow-[var(--shadow-sm)];
+  }
+
+  .map-control-btn:hover {
+    @apply shadow-[var(--shadow-md)];
+  }
+
+  .map-control-btn.active {
+    @apply bg-primary text-primary-foreground border-primary;
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Glass panel effect */
+  .glass-panel {
+    @apply bg-card/95 backdrop-blur-md border border-border rounded-xl;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Floating toolbar */
+  .floating-toolbar {
+    @apply flex flex-col gap-2 p-2 glass-panel;
+  }
+
+  /* Status indicator */
+  .status-dot {
+    @apply w-2 h-2 rounded-full animate-pulse;
+  }
+
+  .status-dot.online {
+    @apply bg-[hsl(var(--success))];
+  }
+
+  .status-dot.offline {
+    @apply bg-destructive;
+  }
+
+  /* AOI feature styling */
+  .aoi-item {
+    @apply flex items-center gap-3 p-3 rounded-lg bg-secondary/50 
+           hover:bg-secondary transition-colors cursor-pointer;
+  }
+
+  .aoi-item.selected {
+    @apply bg-primary/20 border border-primary/50;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.3s ease-out;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Leaflet overrides for dark theme */
+.leaflet-container {
+  background: hsl(222 47% 8%);
+  font-family: inherit;
+}
+
+.leaflet-control-container .leaflet-control {
+  display: none;
+}
+
+.leaflet-popup-content-wrapper {
+  @apply bg-card text-foreground rounded-lg;
+  box-shadow: var(--shadow-lg);
+}
+
+.leaflet-popup-tip {
+  @apply bg-card;
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px;
+}
+
+/* Custom cursor for drawing mode */
+.drawing-mode {
+  cursor: crosshair !important;
+}
+
+.drawing-mode .leaflet-container {
+  cursor: crosshair !important;
+}
